@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belweb – Webové stránky, ktoré prinášajú klientov</title>
+<meta name="description" content="Navrhujem a programujem moderné webové stránky a landing pages pre malé firmy na Slovensku. Návrh, vývoj aj spustenie do 10 pracovných dní.">
+<meta name="robots" content="index, follow">
+
+<!-- ⚠️ REPLACE "https://VASA-DOMENA.sk/" everywhere below with your real domain once you have one -->
+<link rel="canonical" href="https://VASA-DOMENA.sk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="Belweb">
+<meta property="og:title" content="Belweb – Webové stránky, ktoré prinášajú klientov">
+<meta property="og:description" content="Navrhujem a programujem moderné webové stránky a landing pages pre malé firmy na Slovensku. Návrh, vývoj aj spustenie do 10 pracovných dní.">
+<meta property="og:url" content="https://VASA-DOMENA.sk/">
+<!-- ⚠️ Once you have a real domain, update the "https://VASA-DOMENA.sk/assets/og-image.jpg" path above to match -->
+<meta property="og:image" content="https://VASA-DOMENA.sk/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Belweb – Webové stránky, ktoré prinášajú klientov">
+<meta name="twitter:description" content="Navrhujem a programujem moderné webové stránky a landing pages pre malé firmy na Slovensku.">
+<meta name="twitter:image" content="https://VASA-DOMENA.sk/assets/og-image.jpg">
+<meta name="theme-color" content="#0a0a12">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+<!-- ⚠️ REPLACE with your real business details once known -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Belweb",
+  "description": "Tvorba webových stránok a landing pages na mieru pre malé a stredné firmy na Slovensku.",
+  "url": "https://VASA-DOMENA.sk/",
+  "telephone": "+421919340978",
+  "email": "belweb.official@gmail.com",
+  "areaServed": "SK",
+  "priceRange": "€€",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "SK"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:            #0a0a12;
+    --bg-soft:       #0d0c17;
+    --surface:       #14131f;
+    --surface-2:     #191826;
+    --border:        rgba(255,255,255,.08);
+    --purple:        #8b5cf6;
+    --purple-light:  #a78bfa;
+    --purple-deep:   #6d28d9;
+    --pink:          #c026d3;
+    --text:          #f4f2fb;
+    --text-muted:    #a39cc0;
+    --text-dim:      #837cae;
+    --ok:            #6ee7a8;
+    --err:           #f29b9b;
+    --sans:          'Manrope', system-ui, sans-serif;
+    --display:       'Space Grotesk', 'Manrope', system-ui, sans-serif;
+    --mono:          'JetBrains Mono', 'Fira Code', monospace;
+    --nav-h:         76px;
+    --gradient:      linear-gradient(135deg, var(--purple-deep), var(--purple), var(--pink));
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  section { scroll-margin-top: var(--nav-h); }
+
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+  svg { display: block; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    transition: background .3s, border-color .3s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(10,10,18,.85);
+    backdrop-filter: blur(16px);
+    border-bottom-color: var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .logo-mark {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: var(--gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: .95rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .logo-img { height: 30px; width: auto; display: block; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+  }
+  .nav-links a {
+    font-size: .95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color .2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--text); font-weight: 600; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+  }
+  .nav-cta {
+    padding: .6rem 1.3rem;
+    border-radius: 999px;
+    background: var(--gradient);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .nav-cta:hover { box-shadow: 0 6px 20px rgba(139,92,246,.4); transform: translateY(-1px); }
+
+  .nav-toggle {
+    display: none;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.03);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .nav-toggle span {
+    width: 18px; height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform .25s, opacity .25s;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .mobile-menu { display: none; }
+
+  /* ─── HERO ────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    align-items: center;
+    gap: 2.5rem;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: calc(var(--nav-h) + 3rem) 1.5rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-right { position: relative; z-index: 1; }
+
+  .glow {
+    position: absolute;
+    width: 800px; height: 800px;
+    top: -380px; left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(139,92,246,.3), transparent 65%);
+    filter: blur(20px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .eyebrow {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.03);
+    font-family: var(--mono);
+    font-size: .84rem;
+    color: var(--text-muted);
+    margin-bottom: 1.4rem;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--purple-light);
+    box-shadow: 0 0 8px var(--purple-light);
+  }
+
+  .hero h1 {
+    position: relative;
+    z-index: 1;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.8rem, 5.2vw, 4.6rem);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    max-width: 720px;
+    color: var(--text);
+  }
+  .hero h1 .highlight { color: var(--purple-light); }
+
+  .hero-sub {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    position: relative;
+    z-index: 1;
+    margin-top: 2.3rem;
+    display: flex;
+  }
+  .hero-cta .btn {
+    font-size: 1.1rem;
+    padding: 1.05rem 2.1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .9rem 1.7rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(.97); transition: transform .08s; }
+  .btn-primary {
+    background: var(--gradient);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(139,92,246,.35);
+  }
+  .btn-primary:hover { box-shadow: 0 12px 30px rgba(139,92,246,.5); }
+  .btn-ghost {
+    background: rgba(255,255,255,.03);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.07); }
+  .btn-block { width: 100%; justify-content: center; }
+
+  /* ─── LAPTOP MOCKUP (code screen) ─────────────────── */
+  .laptop {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    perspective: 1800px;
+  }
+  .laptop-tilt {
+    transform-style: preserve-3d;
+    transform: rotateX(9deg) rotateY(-24deg) rotateZ(2deg);
+  }
+  .laptop-screen {
+    position: relative;
+    background: linear-gradient(160deg, #232030, #121019);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px 16px 5px 5px;
+    padding: 9px 9px 12px;
+    box-shadow: 35px 55px 80px -28px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .laptop-camera {
+    position: absolute;
+    top: 4px; left: 50%;
+    transform: translateX(-50%);
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #3d3a52;
+  }
+  .laptop-inner {
+    position: relative;
+    background: #16141f;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .code-topbar {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: .75rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .code-dots { display: flex; gap: .4rem; }
+  .code-dots span { width: 9px; height: 9px; border-radius: 50%; display: block; }
+  .code-dots span:nth-child(1) { background: #ff5f57; }
+  .code-dots span:nth-child(2) { background: #febc2e; }
+  .code-dots span:nth-child(3) { background: #28c840; }
+  .code-filename {
+    font-family: var(--mono);
+    font-size: .74rem;
+    color: var(--text-dim);
+    background: rgba(255,255,255,.04);
+    padding: .28rem .65rem;
+    border-radius: 6px;
+  }
+  .code-body {
+    display: flex;
+    padding: 1rem 0;
+    font-family: var(--mono);
+    font-size: .78rem;
+    line-height: 1.85;
+  }
+  .code-linenos {
+    flex-shrink: 0;
+    padding: 0 .9rem 0 1.1rem;
+    text-align: right;
+    color: #3a3750;
+    user-select: none;
+  }
+  .code-lines { padding-right: 1.2rem; white-space: pre; }
+  .code-lines .line { min-height: 1.85em; }
+  .tok-tag    { color: var(--pink); }
+  .tok-attr   { color: #7dd3fc; }
+  .tok-string { color: #86efac; }
+  .tok-text   { color: var(--text-muted); }
+  .tok-punct  { color: var(--text-dim); }
+  .code-cursor {
+    display: inline-block;
+    width: 6px; height: 1em;
+    background: var(--purple-light);
+    vertical-align: text-bottom;
+    animation: blink-cursor 1s step-end infinite;
+  }
+  @keyframes blink-cursor { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+  .laptop-base {
+    position: relative;
+    height: 14px;
+    width: 92%;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #24222f, #17151f);
+    border-radius: 0 0 8px 8px;
+    clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+  }
+  .laptop-shadow {
+    width: 78%;
+    height: 26px;
+    margin: 6px auto 0 8%;
+    background: radial-gradient(ellipse, rgba(0,0,0,.5), transparent 72%);
+    border-radius: 50%;
+  }
+
+  /* ─── SECTION SHARED ──────────────────────────────── */
+  .section { position: relative; z-index: 1; padding: 6.5rem 1.5rem; }
+  .section-inner { max-width: 1240px; margin: 0 auto; }
+  .section-alt { background: var(--bg-soft); }
+  .section-head { max-width: 640px; margin: 0 0 3rem; }
+  .section-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+  .section-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .86rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+    color: var(--purple-light);
+    margin-bottom: .9rem;
+  }
+  .section-head h2 {
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    margin-bottom: .8rem;
+  }
+  .section-head p { color: var(--text-muted); font-size: 1.08rem; }
+
+  .icon-tile {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--gradient);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .icon-tile svg { width: 22px; height: 22px; }
+
+  /* ─── O MNE ───────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .about-photo {
+    position: relative;
+    width: 240px; height: 240px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .about-photo::before {
+    content: '';
+    position: absolute;
+    width: 170px; height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,92,246,.4), transparent 70%);
+    filter: blur(4px);
+  }
+  .about-mark {
+    position: relative;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 4.2rem;
+    letter-spacing: -.02em;
+    background: linear-gradient(160deg, #ffffff, var(--purple-light) 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .about-body h3 {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    margin-bottom: .3rem;
+  }
+  .about-role {
+    color: var(--purple-light);
+    font-size: .95rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+  }
+  .about-body p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  /* ─── PONUKA ──────────────────────────────────────── */
+  .offer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+  .offer-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2.2rem;
+    transition: transform .25s, border-color .25s;
+  }
+  .offer-card:hover { transform: translateY(-4px); border-color: rgba(139,92,246,.35); }
+  .offer-card::before, .price-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(139,92,246,.32), rgba(192,38,211,.16) 42%, transparent 70%);
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .offer-card:hover::before, .price-card:hover::before { opacity: 1; }
+  .offer-card > *, .price-card > * { position: relative; z-index: 1; }
+  .offer-card .icon-tile { margin-bottom: 1.3rem; }
+  .offer-card h3 { font-family: var(--display); font-size: 1.35rem; font-weight: 600; margin-bottom: .6rem; }
+  .offer-benefit { color: var(--text); font-size: 1.02rem; font-weight: 500; margin-bottom: 1.2rem; line-height: 1.5; }
+  .offer-list { display: flex; flex-direction: column; gap: .6rem; }
+  .offer-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    color: var(--text-muted);
+    font-size: .96rem;
+  }
+  .offer-list svg { width: 17px; height: 17px; margin-top: .15em; color: var(--purple-light); flex-shrink: 0; }
+
+  /* ─── PROCES ──────────────────────────────────────── */
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; }
+  .process-card { position: relative; padding-top: .5rem; }
+  .process-num {
+    font-family: var(--display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--purple-light), var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: .8rem;
+  }
+  .process-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: .5rem; }
+  .process-card p { color: var(--text-muted); font-size: .95rem; line-height: 1.65; }
+
+  /* ─── CENNÍK ──────────────────────────────────────── */
+  .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+  .price-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2.4rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform .45s cubic-bezier(.16,1,.3,1), border-color .35s ease, box-shadow .35s ease;
+  }
+  .price-card.featured {
+    border-color: rgba(139,92,246,.5);
+    background: linear-gradient(180deg, rgba(139,92,246,.09), var(--surface) 40%);
+  }
+  .price-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(167,139,250,.55);
+    box-shadow: 0 0 0 1px rgba(167,139,250,.22), 0 0 12px rgba(139,92,246,.18), 0 16px 36px -20px rgba(0,0,0,.55);
+  }
+  .price-badge {
+    align-self: flex-start;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .32rem .75rem;
+    border-radius: 999px;
+    background: var(--gradient);
+    color: #fff;
+    margin-bottom: 1.2rem;
+  }
+  .price-card h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 600; color: var(--text-muted); margin-bottom: .4rem; }
+  .price-value { font-family: var(--display); font-size: 2.9rem; font-weight: 700; color: var(--text); margin-bottom: 1.6rem; }
+  .price-value span { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+  .price-features { flex: 1; display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.8rem; }
+  .price-features li { display: flex; align-items: flex-start; gap: .6rem; color: var(--text-muted); font-size: .96rem; }
+  .price-features svg { width: 16px; height: 16px; margin-top: .18em; color: var(--purple-light); flex-shrink: 0; }
+  .price-excludes {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .price-excludes h4 { font-size: .95rem; font-weight: 600; margin-bottom: .9rem; color: var(--text); }
+  .price-excludes ul { display: flex; flex-direction: column; gap: .55rem; }
+  .price-excludes li { color: var(--text-muted); font-size: .92rem; }
+  .price-note { text-align: center; color: var(--text-muted); font-size: .95rem; margin-top: 2.3rem; }
+
+  /* ─── PORTFÓLIO ───────────────────────────────────── */
+  .badge-demo {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: .28rem .65rem;
+    border-radius: 999px;
+    background: rgba(139,92,246,.15);
+    border: 1px solid rgba(139,92,246,.35);
+    color: var(--purple-light);
+  }
+  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s;
+  }
+  .project-card:hover { transform: translateY(-4px); border-color: rgba(139,92,246,.35); }
+  .project-visual { background: var(--bg-soft); }
+  .project-chrome { display: flex; gap: .35rem; padding: .7rem .8rem; border-bottom: 1px solid rgba(255,255,255,.05); }
+  .project-chrome span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.12); }
+  .project-img { width: 100%; height: 150px; object-fit: cover; }
+
+  /* live brand-colour preview swatch — real palette pulled from each built site, standing in for a screenshot */
+  .site-preview {
+    position: relative;
+    height: 150px;
+    background: var(--pbg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .5rem;
+    padding: 0 1.4rem;
+  }
+  .sp-blob {
+    position: absolute;
+    width: 110px; height: 110px;
+    border-radius: 42% 58% 60% 40% / 45% 40% 60% 55%;
+    background: var(--pac);
+    opacity: .16;
+    top: -35px; right: -30px;
+  }
+  .sp-nav {
+    position: absolute;
+    top: .85rem; left: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+  }
+  .sp-nav-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pac); }
+  .sp-nav span:not(.sp-nav-dot) { width: 20px; height: 3px; border-radius: 2px; background: var(--pfg); opacity: .3; }
+  .sp-bar { position: relative; height: 8px; border-radius: 4px; background: var(--pfg); opacity: .85; }
+  .sp-bar-lg { width: 62%; height: 14px; }
+  .sp-bar-sm { width: 74%; opacity: .32; }
+  .sp-bar-sm.short { width: 48%; }
+  .sp-btn { position: relative; width: 76px; height: 20px; border-radius: 999px; background: var(--pac); margin-top: .35rem; }
+
+  .project-body { padding: 1.5rem; }
+  .project-body .badge-demo { margin-bottom: .9rem; }
+  .project-body h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: .5rem; }
+  .project-body p { color: var(--text-muted); font-size: .92rem; line-height: 1.6; margin-bottom: 1rem; }
+  .project-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .project-tags span {
+    font-size: .78rem;
+    color: var(--text-muted);
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    padding: .25rem .6rem;
+    border-radius: 999px;
+  }
+
+  /* ─── REFERENCIE ──────────────────────────────────── */
+  .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+  .testimonial-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .testimonial-card .badge-demo { align-self: flex-start; margin-bottom: 1.2rem; }
+  .testimonial-quote-icon { width: 24px; height: 24px; color: rgba(139,92,246,.4); margin-bottom: 1rem; }
+  .testimonial-text { color: var(--text-muted); font-size: .98rem; line-height: 1.7; font-style: italic; margin-bottom: 1.4rem; flex: 1; }
+  .testimonial-person { display: flex; align-items: center; gap: .8rem; }
+  .testimonial-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--gradient);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .testimonial-name { font-size: .92rem; font-weight: 600; color: var(--text); }
+  .testimonial-role { font-size: .84rem; color: var(--text-muted); }
+
+  /* ─── FAQ ─────────────────────────────────────────── */
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: .8rem; }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-icon { width: 20px; height: 20px; color: var(--purple-light); flex-shrink: 0; transition: transform .48s cubic-bezier(.32,.72,0,1); }
+  .faq-item[open] .faq-icon { transform: rotate(135deg); }
+  /* overflow:hidden lets JS animate the panel height without the padding spilling out */
+  .faq-answer { padding: 0 1.5rem 1.3rem; color: var(--text-muted); font-size: .96rem; line-height: 1.7; overflow: hidden; }
+
+  /* ─── KONTAKT ─────────────────────────────────────── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: start; }
+  .contact-info h3 { font-family: var(--display); font-size: 1.6rem; margin-bottom: 1rem; }
+  .contact-info p { color: var(--text-muted); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1.7rem; }
+  .contact-details { display: flex; flex-direction: column; gap: .9rem; }
+  .contact-details a {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: .95rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: .98rem;
+    font-weight: 500;
+    transition: border-color .25s, background .25s, transform .25s;
+  }
+  .contact-details a:hover { border-color: rgba(139,92,246,.4); background: var(--surface-2); transform: translateY(-2px); }
+  .contact-details svg { width: 20px; height: 20px; color: var(--purple-light); flex-shrink: 0; }
+
+  .contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 2.2rem; display: flex; flex-direction: column; gap: 1.1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  label { font-size: .88rem; color: var(--text-muted); margin-bottom: .4rem; display: block; }
+  input, textarea {
+    width: 100%;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .8rem .95rem;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: .98rem;
+    resize: vertical;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--purple); }
+  .contact-form .btn { border: none; }
+  .hp-field { position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-status { font-size: .92rem; min-height: 1.3em; }
+  .form-status.success { color: var(--ok); }
+  .form-status.error { color: var(--err); }
+
+  /* ─── FOOTER ──────────────────────────────────────── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: .85rem;
+  }
+  footer strong { color: var(--text); }
+
+  /* ─── CURSOR GLOW (single subtle ambient effect) ──── */
+  .cursor-glow {
+    position: fixed;
+    top: 0; left: 0;
+    width: 200px; height: 200px;
+    margin-left: -100px;
+    margin-top: -100px;
+    background: radial-gradient(circle, rgba(139,92,246,.24), rgba(192,38,211,.1) 45%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity .4s;
+    will-change: transform;
+  }
+  .cursor-glow.visible { opacity: 1; }
+  @media (hover: none) { .cursor-glow { display: none; } }
+
+  /* ─── SCROLL REVEAL ───────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .reveal-group > * {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .5s cubic-bezier(.22,.61,.36,1), transform .5s cubic-bezier(.22,.61,.36,1);
+  }
+  .reveal-group.in-view > *:nth-child(1) { transition-delay: 0s; }
+  .reveal-group.in-view > *:nth-child(2) { transition-delay: .08s; }
+  .reveal-group.in-view > *:nth-child(3) { transition-delay: .16s; }
+  .reveal-group.in-view > *:nth-child(4) { transition-delay: .24s; }
+  .reveal-group.in-view > *:nth-child(5) { transition-delay: .32s; }
+  .reveal-group.in-view > *:nth-child(6) { transition-delay: .4s; }
+  .reveal-group.in-view > * { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .reveal-group > * { transition: none; opacity: 1; transform: none; }
+    .cursor-glow { display: none; }
+    .code-cursor { animation: none; opacity: 1; }
+    .laptop-tilt { transform: rotateX(9deg) rotateY(-20deg) rotateZ(2deg) !important; }
+  }
+
+  /* ─── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 980px) {
+    .about-grid { grid-template-columns: 1fr; text-align: center; }
+    .about-photo { margin: 0 auto; }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .project-grid, .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 860px) {
+    .offer-grid, .price-grid, .project-grid, .testimonial-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: calc(var(--nav-h) + 2rem); }
+    .hero-left { align-items: center; text-align: center; }
+    .hero h1, .hero-sub { max-width: 100%; }
+    .hero-cta { justify-content: center; width: 100%; }
+    .hero-right { margin-top: 2.5rem; }
+    .laptop { max-width: 320px; perspective: none; }
+    .laptop-tilt { transform: none !important; }
+    .laptop-base, .laptop-shadow { display: none; }
+    .code-body { font-size: .66rem; }
+    .code-linenos { padding: 0 .55rem 0 .65rem; }
+  }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+    .nav-cta { display: none; }
+    .mobile-menu {
+      position: fixed;
+      top: var(--nav-h);
+      left: 1rem; right: 1rem;
+      background: rgba(10,10,18,.97);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: .7rem;
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      z-index: 199;
+    }
+    .mobile-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mobile-menu a {
+      padding: .85rem 1rem;
+      border-radius: 10px;
+      font-size: .98rem;
+      color: var(--text-muted);
+    }
+    .mobile-menu a:hover { background: rgba(255,255,255,.04); color: var(--text); }
+    .mobile-menu .nav-cta { display: flex; justify-content: center; margin: .4rem; }
+    .process-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── temporarily hide portfolio section and nav link until content is ready ─── */
+  #portfolio { display: none; }
+  a[href="#portfolio"] { display: none; }
+
+  /* ─── PHONES — desktop spacing is far too generous at this width ─── */
+  @media (max-width: 600px) {
+    :root { --nav-h: 64px; }
+
+    .section { padding: 4rem 1.25rem; }
+    .section-head { margin-bottom: 2.2rem; }
+
+    .hero {
+      min-height: auto;
+      padding: calc(var(--nav-h) + 2.5rem) 1.25rem 3.5rem;
+      gap: 1.75rem;
+    }
+    .hero h1 { font-size: 2.45rem; line-height: 1.16; }
+    .hero-sub { font-size: 1.05rem; margin-top: 1.1rem; }
+    .hero-cta { margin-top: 1.8rem; }
+    /* full-width tap target — the primary CTA on the page */
+    .hero-cta .btn { width: 100%; justify-content: center; font-size: 1rem; padding: 1rem 1.5rem; }
+    .hero-right { margin-top: 1.5rem; }
+
+    .about-photo { width: 190px; height: 190px; }
+    .about-mark { font-size: 3.2rem; }
+    .about-body p { font-size: 1rem; }
+
+    .offer-card, .contact-form { padding: 1.5rem; }
+    .price-card { padding: 1.75rem 1.5rem; }
+    .price-value { font-size: 2.25rem; margin-bottom: 1.2rem; }
+    .price-excludes { margin-top: 1.6rem; padding-top: 1.4rem; }
+
+    .faq-item summary { padding: 1.05rem 1.15rem; font-size: .95rem; }
+    .faq-answer { padding: 0 1.15rem 1.1rem; }
+
+    .contact-details a { padding: .9rem 1rem; }
+    /* both below hit the 44px min recommended touch target */
+    .nav-toggle { width: 44px; height: 44px; }
+    .logo { padding: .45rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <img src="assets/logo-belweb-dark-bg.png" alt="Belweb" class="logo-img">
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#o-mne" class="nav-link">O mne</a></li>
+      <li><a href="#ponuka" class="nav-link">Ponuka</a></li>
+      <li><a href="#proces" class="nav-link">Proces</a></li>
+      <li><a href="#cennik" class="nav-link">Cenník</a></li>
+      <li><a href="#portfolio" class="nav-link">Portfólio</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="#kontakt" class="nav-cta">Kontaktovať</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#o-mne" class="nav-link">O mne</a>
+    <a href="#ponuka" class="nav-link">Ponuka</a>
+    <a href="#proces" class="nav-link">Proces</a>
+    <a href="#cennik" class="nav-link">Cenník</a>
+    <a href="#portfolio" class="nav-link">Portfólio</a>
+    <a href="#kontakt" class="nav-cta">Kontaktovať</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="hero-left">
+    <span class="eyebrow reveal" style="transition-delay:0s"><span class="dot"></span> // freelance webdesign · slovensko</span>
+
+    <h1 class="reveal" style="transition-delay:.08s">Webová stránka, ktorá vám prináša <span class="highlight">klientov</span>.</h1>
+
+    <p class="hero-sub reveal" style="transition-delay:.16s">Navrhnem a naprogramujem web na mieru — rýchly, responzívny a pripravený premieňať návštevníkov na dopyty. Hotovo do 10 pracovných dní.</p>
+
+    <div class="hero-cta reveal" style="transition-delay:.24s">
+      <a href="#kontakt" class="btn btn-primary">
+        Chcem nezáväznú ponuku
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right reveal" style="transition-delay:.32s">
+    <div class="laptop">
+      <div class="laptop-tilt" id="laptopTilt">
+        <div class="laptop-screen">
+          <div class="laptop-camera"></div>
+          <div class="laptop-inner">
+            <div class="code-topbar">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">index.html</span>
+            </div>
+            <div class="code-body">
+              <div class="code-linenos"><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div><div class="line">9</div><div class="line">10</div><div class="line">11</div><div class="line">12</div></div>
+              <div class="code-lines"><div class="line"><span class="tok-punct">&lt;!DOCTYPE html&gt;</span></div><div class="line"><span class="tok-punct">&lt;</span><span class="tok-tag">html</span> <span class="tok-attr">lang</span><span class="tok-punct">=</span><span class="tok-string">"sk"</span><span class="tok-punct">&gt;</span></div><div class="line"><span class="tok-punct">&lt;</span><span class="tok-tag">head</span><span class="tok-punct">&gt;</span></div><div class="line">  <span class="tok-punct">&lt;</span><span class="tok-tag">title</span><span class="tok-punct">&gt;</span><span class="tok-text">Belweb</span><span class="tok-punct">&lt;/</span><span class="tok-tag">title</span><span class="tok-punct">&gt;</span></div><div class="line"><span class="tok-punct">&lt;/</span><span class="tok-tag">head</span><span class="tok-punct">&gt;</span></div><div class="line"><span class="tok-punct">&lt;</span><span class="tok-tag">body</span><span class="tok-punct">&gt;</span></div><div class="line">  <span class="tok-punct">&lt;</span><span class="tok-tag">section</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"hero"</span><span class="tok-punct">&gt;</span></div><div class="line">    <span class="tok-punct">&lt;</span><span class="tok-tag">h1</span><span class="tok-punct">&gt;</span><span class="tok-text">Web, ktorý predáva</span><span class="tok-punct">&lt;/</span><span class="tok-tag">h1</span><span class="tok-punct">&gt;</span></div><div class="line">    <span class="tok-punct">&lt;</span><span class="tok-tag">button</span><span class="tok-punct">&gt;</span><span class="tok-text">Kontaktujte nás</span><span class="tok-punct">&lt;/</span><span class="tok-tag">button</span><span class="tok-punct">&gt;</span><span class="code-cursor"></span></div><div class="line">  <span class="tok-punct">&lt;/</span><span class="tok-tag">section</span><span class="tok-punct">&gt;</span></div><div class="line"><span class="tok-punct">&lt;/</span><span class="tok-tag">body</span><span class="tok-punct">&gt;</span></div><div class="line"><span class="tok-punct">&lt;/</span><span class="tok-tag">html</span><span class="tok-punct">&gt;</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+      <div class="laptop-shadow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ O MNE ═══ -->
+<section class="section" id="o-mne">
+  <div class="section-inner">
+    <div class="about-grid reveal">
+      <!-- ⚠️ REPLACE this placeholder div with a real photo: <img src="foto.jpg" alt="Adam Belko, tvorca webu Belweb" class="about-photo"> -->
+      <div class="about-photo" aria-hidden="true">
+        <span class="about-mark">AB</span>
+      </div>
+      <div class="about-body">
+        <span class="section-tag">// #o-mne</span>
+        <h3>Adam Belko</h3>
+        <p class="about-role">Freelance webdesignér a vývojár</p>
+        <!-- ⚠️ REPLACE with your real, personal story (2–4 vety) -->
+        <p>Weby navrhujem aj programujem sám, od prvého náčrtu až po spustenie – bez agentúr a zbytočných medzičlánkov. Baví ma spájať jednoduchý dizajn s technickou stránkou tak, aby web nielen dobre vyzeral, ale aj reálne fungoval pre vaše podnikanie. Každý projekt beriem ako vlastný a komunikujem priamo s vami, od prvého rozhovoru až po odovzdanie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PONUKA ═══ -->
+<section class="section section-alt" id="ponuka">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <span class="section-tag">// #ponuka</span>
+      <h2>Ponuka</h2>
+      <p>Dve riešenia, jeden cieľ – online prítomnosť, ktorá funguje.</p>
+    </div>
+
+    <div class="offer-grid reveal-group">
+      <div class="offer-card">
+        <div class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.8 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.8-3.8-9s1.3-6.5 3.8-9z"/></svg>
+        </div>
+        <h3>Webová stránka</h3>
+        <p class="offer-benefit">Profesionálny web, ktorý buduje dôveru a mení návštevníkov na klientov.</p>
+        <ul class="offer-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Responzívny dizajn pre mobil aj desktop</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Štruktúra a texty zamerané na konverzie</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Jednoduchá správa obsahu bez kódovania</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Základná SEO optimalizácia</li>
+        </ul>
+      </div>
+
+      <div class="offer-card">
+        <div class="icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Landing page</h3>
+        <p class="offer-benefit">Jedna stránka, jeden cieľ – čo najviac dopytov z vašej kampane.</p>
+        <ul class="offer-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Zamerané na jednu službu alebo ponuku</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Jasná výzva k akcii (CTA)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Rýchle načítanie, žiadne rozptýlenie</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Ideálne pre platenú reklamu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCES ═══ -->
+<section class="section" id="proces">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <span class="section-tag">// #proces</span>
+      <h2>Proces spolupráce</h2>
+      <p>Jasné kroky, žiadne prekvapenia.</p>
+    </div>
+
+    <div class="process-grid reveal-group">
+      <div class="process-card">
+        <div class="process-num" aria-hidden="true">01</div>
+        <h3>Konzultácia</h3>
+        <p>Napíšete mi, čo potrebujete. Do 24 hodín sa ozvem a dohodneme si krátky nezáväzný hovor.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num" aria-hidden="true">02</div>
+        <h3>Návrh</h3>
+        <p>Pripravím dizajn na mieru vašej značke. Uvidíte presne, ako bude web vyzerať, ešte pred programovaním.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num" aria-hidden="true">03</div>
+        <h3>Vývoj</h3>
+        <p>Naprogramujem web, otestujem na mobile aj desktope a pripravím na spustenie.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num" aria-hidden="true">04</div>
+        <h3>Spustenie</h3>
+        <p>Web nasadím naživo, prepojím doménu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CENNÍK ═══ -->
+<section class="section section-alt" id="cennik">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <span class="section-tag">// #cennik</span>
+      <h2>Cenník</h2>
+      <p>Transparentné ceny bez skrytých poplatkov.</p>
+    </div>
+
+    <div class="price-grid reveal-group">
+      <div class="price-card featured">
+        <span class="price-badge">Obľúbené</span>
+        <h3>Webová stránka</h3>
+        <div class="price-value">900 € <span>/ jednorázovo</span></div>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Moderný a responzívny dizajn</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Návrh na mieru podľa vašej firmy</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Prehľadná štruktúra a jednoduchá správa obsahu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Optimalizácia pre rýchlosť a mobilné zariadenia</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Základná SEO optimalizácia</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 2 kolá úprav po odovzdaní</li>
+        </ul>
+        <a href="#kontakt" class="btn btn-primary btn-block">Mám záujem</a>
+        <div class="price-excludes">
+          <h4>Cena nezahŕňa:</h4>
+          <ul>
+            <li>Doménu (spravidla ~12 €/rok)</li>
+            <li>Hosting (spravidla ~4–8 €/mesiac)</li>
+            <li>Priebežnú údržbu po spustení (voliteľná, dohodou)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <h3>Landing page</h3>
+        <div class="price-value">500 € <span>/ jednorázovo</span></div>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Zameraná na jednu službu alebo kampaň</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Navrhnutá pre maximálny počet dopytov</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Jasná výzva k akcii (CTA)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Rýchle dodanie</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 2 kolá úprav po odovzdaní</li>
+        </ul>
+        <a href="#kontakt" class="btn btn-ghost btn-block">Mám záujem</a>
+        <div class="price-excludes">
+          <h4>Cena nezahŕňa:</h4>
+          <ul>
+            <li>Doménu (spravidla ~12 €/rok)</li>
+            <li>Hosting (spravidla ~4–8 €/mesiac)</li>
+            <li>Priebežnú údržbu po spustení (voliteľná, dohodou)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="price-note">Cena sa môže líšiť podľa rozsahu a špecifických požiadaviek projektu – presnú ponuku pripravím po úvodnom rozhovore.</p>
+  </div>
+</section>
+
+<!-- ═══ PORTFÓLIO ═══ -->
+<!-- ⚠️ Portfolio project cards temporarily hidden — original content saved, will be restored/rebuilt later -->
+<section class="section" id="portfolio">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <span class="section-tag">// #portfolio</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section" id="faq">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <span class="section-tag">// #faq</span>
+      <h2>Časté otázky</h2>
+      <p>Odpovede na to, čo väčšinou zaujíma pred spoluprácou.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary>Čo presne je v cene zahrnuté?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="faq-answer">Návrh dizajnu, naprogramovanie webu, responzívne zobrazenie na mobile aj desktope, základná SEO optimalizácia a 2 kolá úprav po odovzdaní.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Potrebujem si zabezpečiť doménu a hosting?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="faq-answer">Áno, doména a hosting nie sú súčasťou ceny webu. Rád vám poradím, čo vybrať, prípadne vám ich viem zabezpečiť.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Koľko úprav (revízií) je v cene?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="faq-answer">V cene sú 2 kolá úprav po zobrazení prvého návrhu. Ďalšie úpravy nad rámec viem doriešiť individuálne.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Ako dlho trvá dodanie webu?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="faq-answer">Bežná webová stránka je hotová do 10 pracovných dní od odsúhlasenia návrhu, landing page zvyčajne skôr.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Postaráte sa o web aj po spustení?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="faq-answer">Áno, na požiadanie viem zabezpečiť priebežnú údržbu, aktualizácie aj drobné úpravy obsahu.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KONTAKT ═══ -->
+<section class="section section-alt" id="kontakt">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <span class="section-tag">// #kontakt</span>
+      <h2>Kontakt</h2>
+      <p>Napíšte mi pár slov o projekte a ozvem sa vám do 24 hodín s nezáväznou ponukou.</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3>Spojme sa</h3>
+        <p>Ozvite sa cez formulár, alebo priamo e-mailom či telefonicky – ako vám to vyhovuje.</p>
+        <div class="contact-details">
+          <a href="mailto:belweb.official@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+            belweb.official@gmail.com
+          </a>
+          <a href="tel:+421919340978">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8c1.3 2.6 3.4 4.7 6 6l2-2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V19.5c0 .6-.4 1-1 1C10.6 20.5 3.5 13.4 3.5 4.6c0-.6.4-1 1-1H7.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2 2.3z"/></svg>
+            +421 919 340 978
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <!-- ⚠️ REPLACE with your real Web3Forms access key — get a free one at https://web3forms.com -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="Nová správa z webu Belweb">
+
+        <!-- spam honeypot — invisible to real visitors, bots tend to fill every field -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Nechajte toto pole prázdne</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="name">Meno</label>
+            <input type="text" id="name" name="name" placeholder="Vaše meno" required>
+          </div>
+          <div>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="vas@email.sk" required>
+          </div>
+        </div>
+        <div>
+          <label for="message">Správa</label>
+          <textarea id="message" name="message" rows="5" placeholder="Napíšte mi niečo o vašom projekte..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Odoslať správu</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Belweb</strong> · Freelance webdesign a vývoj · © 2026
+</footer>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const open = navToggle.classList.toggle('open');
+    mobileMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  // Fast eased smooth-scroll (consistent across browsers)
+  function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+  function smoothScrollTo(targetY, duration) {
+    const startY = window.scrollY;
+    const diff = targetY - startY;
+    let startTime = null;
+    function step(timestamp) {
+      if (startTime === null) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      window.scrollTo(0, startY + diff * easeOutQuart(progress));
+      if (progress < 1) requestAnimationFrame(step);
+      else isClickScrolling = false;
+    }
+    requestAnimationFrame(step);
+  }
+
+  const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 76;
+  const links = document.querySelectorAll('.nav-link');
+  let isClickScrolling = false;
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+
+      if (a.classList.contains('nav-link')) {
+        links.forEach(l => l.classList.remove('active'));
+        document.querySelectorAll(`.nav-link[href="${a.getAttribute('href')}"]`).forEach(l => l.classList.add('active'));
+      }
+      isClickScrolling = true;
+
+      const targetY = target.getBoundingClientRect().top + window.scrollY - navH;
+      if (prefersReducedMotion) {
+        window.scrollTo(0, targetY);
+        isClickScrolling = false;
+      } else {
+        smoothScrollTo(targetY, 400);
+      }
+      navToggle.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const sections = document.querySelectorAll('section[id]');
+  const spy = new IntersectionObserver((entries) => {
+    if (isClickScrolling) return;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        document.querySelectorAll(`.nav-link[href="#${entry.target.id}"]`).forEach(l => l.classList.add('active'));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  // scroll-triggered reveal — restarts every time a section re-enters view
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => entry.target.classList.toggle('in-view', entry.isIntersecting));
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal, .reveal-group').forEach(el => revealObserver.observe(el));
+
+  // ─── contact form: real AJAX submit via Web3Forms + honeypot + inline status ───
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (contactForm.website.value) return; // honeypot tripped — silently drop
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Odosielam…';
+    formStatus.textContent = '';
+    formStatus.className = 'form-status';
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(contactForm)
+      });
+      const data = await res.json();
+      if (data.success) {
+        formStatus.textContent = 'Ďakujem! Správa bola odoslaná, ozvem sa vám čo najskôr.';
+        formStatus.classList.add('success');
+        contactForm.reset();
+      } else {
+        throw new Error(data.message || 'Odoslanie zlyhalo');
+      }
+    } catch (err) {
+      formStatus.textContent = 'Niečo sa pokazilo. Skúste to prosím znova, alebo mi napíšte priamo na e-mail.';
+      formStatus.classList.add('error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  });
+
+  // ─── single ambient effect: cursor glow — gated behind reduced-motion, self-pausing rAF loop ───
+  if (!prefersReducedMotion) {
+    const glow = document.getElementById('cursorGlow');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let glowX = mouseX, glowY = mouseY;
+    let glowRAF = null;
+
+    function stepGlow() {
+      glowX += (mouseX - glowX) * 0.35;
+      glowY += (mouseY - glowY) * 0.35;
+      glow.style.transform = `translate(${glowX}px, ${glowY}px)`;
+      if (Math.abs(mouseX - glowX) > 0.5 || Math.abs(mouseY - glowY) > 0.5) {
+        glowRAF = requestAnimationFrame(stepGlow);
+      } else {
+        glowRAF = null;
+      }
+    }
+    function kickGlow() {
+      if (glowRAF === null) glowRAF = requestAnimationFrame(stepGlow);
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      glow.classList.add('visible');
+      kickGlow();
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => glow.classList.remove('visible'));
+  }
+
+  // Ponuka / Cenník cards — spotlight glow that tracks the cursor within each card
+  document.querySelectorAll('.offer-card, .price-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width) * 100 + '%');
+      card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height) * 100 + '%');
+    }, { passive: true });
+  });
+
+  // ─── FAQ — smooth, exclusive open/close (native <details> snaps, so we drive the height ourselves) ───
+  const FAQ_EASE = 'cubic-bezier(.32,.72,0,1)';   // long, gentle deceleration
+  const FAQ_OPEN_MS = 480;
+  const FAQ_CLOSE_MS = 400;
+
+  const faqItems = [...document.querySelectorAll('.faq-item')].map(item => {
+    const summary = item.querySelector('summary');
+    const panel = item.querySelector('.faq-answer');
+    if (!summary || !panel) return null;
+    let anim = null;
+
+    // closing=true collapses to 0 and only then drops the open attribute
+    function slide(closing) {
+      // capture the live height first — mid-flight cancel() would snap it back
+      const from = panel.getBoundingClientRect().height;
+      if (anim) anim.cancel();
+
+      if (!closing) item.open = true;          // must be open to measure the full height
+      const to = closing ? 0 : panel.scrollHeight;
+
+      panel.style.willChange = 'height';       // warn the compositor before the layout-heavy part
+      anim = panel.animate(
+        { height: [from + 'px', to + 'px'], opacity: closing ? [1, 0] : [0, 1] },
+        { duration: closing ? FAQ_CLOSE_MS : FAQ_OPEN_MS, easing: FAQ_EASE }
+      );
+      anim.onfinish = () => {
+        if (closing) item.open = false;
+        panel.style.willChange = '';
+        anim = null;
+      };
+    }
+
+    return { item, summary, slide };
+  }).filter(Boolean);
+
+  faqItems.forEach(entry => {
+    entry.summary.addEventListener('click', (e) => {
+      const closing = entry.item.open;   // pre-click state — the native toggle hasn't run yet
+
+      // reduced motion: leave the browser's instant toggle alone, just enforce exclusivity
+      if (prefersReducedMotion) {
+        if (!closing) faqItems.forEach(o => { if (o !== entry) o.item.open = false; });
+        return;
+      }
+      e.preventDefault();
+
+      if (!closing) faqItems.forEach(o => { if (o !== entry && o.item.open) o.slide(true); });
+      entry.slide(closing);
+    });
+  });
+</script>
+
+</body>
+</html>
